@@ -1,0 +1,8 @@
+body {
+  font-family: 'Courier New', Courier, monospace;
+  margin: 0;
+  padding: 0;
+  background-color: rgb(153, 134, 134);
+  color: red;
+  text-align: end;
+}

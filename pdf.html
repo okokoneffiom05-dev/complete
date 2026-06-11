@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced PDF Upload System</title>
+  <link rel="stylesheet" href="pdf.css" />
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Advanced PDF Upload</h1>
+
+  <label class="upload-box" for="pdfFile">
+    <h2>Click to Upload PDF</h2>
+    <p>Select only PDF files</p>
+  </label>
+
+  <input type="file" id="pdfFile" accept=".pdf"/>
+
+  <div class="file-info" id="fileInfo">
+    <p><strong>File Name:</strong> <span id="fileName"></span></p>
+    <p><strong>File Size:</strong> <span id="fileSize"></span></p>
+  </div>
+
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-bar" id="progressBar">0%</div>
+  </div>
+
+  <button onclick="uploadPDF()">Upload PDF</button>
+
+  <p id="message"></p>
+
+  <iframe id="pdfPreview"></iframe>
+
+</div>
+
+<script>
+
+  const pdfFile = document.getElementById("pdfFile");
+  const fileInfo = document.getElementById("fileInfo");
+  const fileName = document.getElementById("fileName");
+  const fileSize = document.getElementById("fileSize");
+  const message = document.getElementById("message");
+  const progressBar = document.getElementById("progressBar");
+  const progressContainer = document.getElementById("progressContainer");
+  const pdfPreview = document.getElementById("pdfPreview");
+
+  pdfFile.addEventListener("change", () => {
+
+    const file = pdfFile.files[0];
+
+    if (!file) return;
+
+    // Validate PDF
+    if (file.type !== "application/pdf") {
+      message.innerHTML = "Only PDF files are allowed!";
+      message.className = "error";
+      fileInfo.style.display = "none";
+      pdfPreview.style.display = "none";
+      return;
+    }
+
+    // Show file info
+    fileInfo.style.display = "block";
+    fileName.innerHTML = file.name;
+    fileSize.innerHTML = (file.size / 1024).toFixed(2) + " KB";
+
+    // Preview PDF
+    const fileURL = URL.createObjectURL(file);
+    pdfPreview.src = fileURL;
+    pdfPreview.style.display = "block";
+
+    message.innerHTML = "";
+  });
+
+  function uploadPDF(){
+
+    const file = pdfFile.files[0];
+
+    if(!file){
+      message.innerHTML = "Please select a PDF file.";
+      message.className = "error";
+      return;
+    }
+
+    progressContainer.style.display = "block";
+
+    let progress = 0;
+
+    const interval = setInterval(() => {
+
+      progress += 10;
+
+      progressBar.style.width = progress + "%";
+      progressBar.innerHTML = progress + "%";
+
+      if(progress >= 100){
+        clearInterval(interval);
+
+        message.innerHTML = "PDF uploaded successfully!";
+        message.className = "success";
+
+        /*
+          BACKEND CONNECTION AREA
+
+          Example for real backend upload:
+
+          const formData = new FormData();
+          formData.append("pdf", file);
+
+          fetch("http://localhost:5000/upload", {
+            method: "POST",
+            body: formData
+          })
+          .then(res => res.json())
+          .then(data => console.log(data));
+
+        */
+
+      }
+
+    }, 300);
+
+  }
+
+</script>
+
+</body>
+</html>

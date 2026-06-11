@@ -1,0 +1,11 @@
+body {
+  font-family: fantasy;
+  margin: 0;
+  padding: 0;
+  background-color: blue;
+}
+
+H1 {
+  color: red;
+  text-align: center;
+}
